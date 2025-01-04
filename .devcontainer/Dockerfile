@@ -31,6 +31,7 @@ RUN sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && locale-gen
 
 USER $USERNAME
 
+RUN git config --global pull.rebase false
 RUN sh -c "$(wget https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh -O -)" "" --unattended \
     && sed -i 's/ZSH_THEME="robbyrussell"/ZSH_THEME="lukerandall"/g' /home/$USERNAME/.zshrc \
     && echo 'disable test\nexport PATH=/workspace/.bin:$PATH' >> /home/$USERNAME/.zshrc

@@ -15,6 +15,7 @@ RUN groupadd --gid $USER_GID $USERNAME \
         fish \
         gdb \
         git \
+        lldb \
         locales \
         meson \
         nano \

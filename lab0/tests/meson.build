@@ -1,11 +1,9 @@
 fs = import('fs')
 
-python_tests = files(
-    'check_output.py',
-)
+tests = [
+    'test',
+]
 
-test('exe', exe)
-
-foreach test : python_tests
-    test(fs.stem(test), test, args : [exe.full_path()])
+foreach test : tests
+    test(test, files('runner.py'), args : [test, exe.full_path()])
 endforeach

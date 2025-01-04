@@ -1,4 +1,4 @@
-FROM debian:bookworm-20241223
+FROM debian:trixie-20241223
 
 ARG USERNAME=codespace
 ARG USER_UID=1000

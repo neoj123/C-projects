@@ -34,11 +34,11 @@ def main():
     if not build_dir.exists():
         os.environ['CC'] = 'clang'
         p = subprocess.run(
-            ['meson', 'setup', '--buildtype', 'debug', 'build'],
+            ['meson', 'setup', '--buildtype', 'debug', build_dir],
             cwd=project_dir
         )
         if p.returncode != 0:
-            subprocess.run(['rm', '-rf', 'build'], cwd=project_dir)
+            subprocess.run(['rm', '-rf', build_dir], cwd=project_dir)
             return p.returncode
 
     subprocess.run(['meson', 'compile'], cwd=build_dir)

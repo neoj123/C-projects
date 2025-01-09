@@ -1,9 +1,9 @@
 fs = import('fs')
 
-public_tests = [
-    'test',
+tests = [
+    'public/test',
 ]
 
-foreach test : public_tests
-    test(test, files('runner.py'), args : ['public', test, exe.full_path()])
+foreach test : tests
+    test(test, files('runner.py'), args : [test, exe.full_path()])
 endforeach

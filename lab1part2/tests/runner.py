@@ -7,8 +7,6 @@ import subprocess
 import sys
 
 TESTS_DIR = pathlib.Path(__file__).resolve().parent
-INPUTS_DIR = TESTS_DIR / "inputs"
-OUTPUTS_DIR = TESTS_DIR / "outputs"
 
 def eprint(*args, **kwargs):
     print(*args, file=sys.stderr, **kwargs)
@@ -17,9 +15,10 @@ def display_str(s):
     s = s.replace("\n", "\\n").replace("\t", "\\t")
     return f'"{s}"'
 
-def run(kind, test, exe):
-    input_path = TESTS_DIR / kind / "inputs" / test
-    output_path = TESTS_DIR / kind / "outputs" / test
+def run(test, exe):
+    kind, name = test.split('/', maxsplit=1)
+    input_path = TESTS_DIR / kind / "inputs" / name
+    output_path = TESTS_DIR / kind / "outputs" / name
     timeout = 10
 
     with open(output_path, "r") as f:
@@ -58,12 +57,11 @@ def run(kind, test, exe):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("kind")
     parser.add_argument("test")
     parser.add_argument("exe")
     args = parser.parse_args()
 
-    return run(args.kind, args.test, args.exe)
+    return run(args.test, args.exe)
 
 if __name__ == "__main__":
     sys.exit(main())

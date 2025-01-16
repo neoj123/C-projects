@@ -26,4 +26,5 @@ int main() {
     printf("You are getting %d free donut(s)\n",freeDonuts);
     printf("You should pay $%.2lf\n", totalPrice);
 
+    return 0;
 }

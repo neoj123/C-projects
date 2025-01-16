@@ -30,7 +30,6 @@ def run(test, exe):
         with open(input_path, 'r') as f:
             stdin = f.read()
     
-    stdin=None
     try:
         p = subprocess.run(
             [exe], capture_output=True, input=stdin, timeout=timeout, text=True

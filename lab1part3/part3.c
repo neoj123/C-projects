@@ -19,7 +19,7 @@ int main(void) {
 
     // Output
     printf("The length is %dft %din\n", numFeet, numInches);
-
+    
     return 0;
 
 }

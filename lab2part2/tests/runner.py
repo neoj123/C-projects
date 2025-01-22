@@ -21,6 +21,21 @@ def splitlines(s):
         lines.append(line)
     return lines
 
+def check_null_byte(lines):
+    found = False
+    for line in lines:
+        if "\0" in line:
+            line = line.replace("\0", "")
+            if line.endswith("\n"):
+                eprint("!ERROR line contains null (0) byte:", line, end='')
+            else:
+                eprint("!ERROR line contains null (0) byte:", line)
+                eprint("\\ No newline at end of file")
+
+            found = True
+    if found:
+        sys.exit(1)
+
 def run(test, exe):
     kind, name = test.split('/', maxsplit=1)
     input_path = TESTS_DIR / kind / "inputs" / name
@@ -48,6 +63,7 @@ def run(test, exe):
         return 1
 
     stdout_lines = splitlines(p.stdout)
+    check_null_byte(stdout_lines)
     expected_lines = splitlines(expected)
     has_diff = False
     for line in difflib.unified_diff(stdout_lines, expected_lines,

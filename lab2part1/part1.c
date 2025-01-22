@@ -12,9 +12,9 @@ int main(void) {
     double escape_velocity = 0;
 
     // Input
-    printf("Circumference (km) of planet:\n");
+    printf("Circumference (km) of planet: ");
     scanf("%lf", &circ);
-    printf("Acceleration due to gravity (m/s^2) on planet:\n");
+    printf("Acceleration due to gravity (m/s^2) on planet: ");
     scanf("%lf", &accel);
  
     // Processing

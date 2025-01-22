@@ -21,6 +21,7 @@ int main(void) {
     radius = (circ/2)/M_PI;
     mass = (accel*(radius*radius*1e6)/GRAV_CONSTANT);
     escape_velocity = sqrt(2*GRAV_CONSTANT*mass/(radius*1000));
+    // Unit Conversion
     mass = mass/(1e21);
     escape_velocity = escape_velocity/1000;
 

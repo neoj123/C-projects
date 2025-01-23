@@ -1,6 +1,7 @@
 fs = import('fs')
 
 tests = [
+    'private/5-free',
     'public/1-free',
     'public/2-free',
 ]

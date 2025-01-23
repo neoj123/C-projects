@@ -36,13 +36,13 @@ int main() {
     // Output
     // accounts for cases where real_code has a 0 in front
     if (real_combo > 999){
-        printf("The real combination is: %d\n", real_combo);
+        printf("\nThe real combination is: %d\n", real_combo);
     } else if (real_combo > 99 && real_combo < 1000) {
-        printf("The real combination is: 0%d\n", real_combo);
+        printf("\nThe real combination is: 0%d\n", real_combo);
     } else if (real_combo > 9 && real_combo < 100) {
-        printf("The real combination is: 00%d\n", real_combo);
+        printf("\nThe real combination is: 00%d\n", real_combo);
     } else {
-        printf("The real combination is: 000%d\n", real_combo);
+        printf("\nThe real combination is: 000%d\n", real_combo);
     }
 
     return 0;

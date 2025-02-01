@@ -1,6 +1,7 @@
 fs = import('fs')
 
 tests = [
+    'private/3in',
     'public/1ft-5in',
     'public/6ft',
 ]

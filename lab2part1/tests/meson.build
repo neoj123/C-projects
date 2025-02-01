@@ -2,6 +2,7 @@ fs = import('fs')
 
 tests = [
     'public/part1-1',
+    'private/part1-2',
 ]
 
 foreach test : tests

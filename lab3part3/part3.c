@@ -21,7 +21,7 @@ int main(void) {
             }
         }
         if (counter > 0){
-            printf("The amount should be a multiple of $5. ");
+            printf("The amount should be a multiple of $5: ");
             scanf("%d", &dollar_amount);
         
             if (dollar_amount % 5 == 0) {

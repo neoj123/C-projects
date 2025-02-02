@@ -44,25 +44,25 @@ int main(void) {
     number_of_bills = dollar_amount /50;
     if (number_of_bills > 0) {
         printf("$50: %d\n", number_of_bills);
-        dollar_amount -= number_of_bills*100;
+        dollar_amount -= number_of_bills*50;
     }
 
     number_of_bills = dollar_amount /20;
     if (number_of_bills > 0) {
         printf("$20: %d\n", number_of_bills);
-        dollar_amount -= number_of_bills*100;
+        dollar_amount -= number_of_bills*20;
     }
 
     number_of_bills = dollar_amount /10;
     if (number_of_bills > 0) {
         printf("$10: %d\n", number_of_bills);
-        dollar_amount -= number_of_bills*100;
+        dollar_amount -= number_of_bills*10;
     }
 
     number_of_bills = dollar_amount /5;
     if (number_of_bills > 0) {
         printf("$5: %d\n", number_of_bills);
-        dollar_amount -= number_of_bills*100;
+        dollar_amount -= number_of_bills*5;
     }
 
     return 0;

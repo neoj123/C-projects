@@ -1,4 +1,4 @@
-project('lab3part1', 'c',
+project('lab4part2', 'c',
   default_options : ['c_std=gnu18', 'warning_level=3'],
 )
 

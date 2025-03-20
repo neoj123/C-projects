@@ -7,6 +7,10 @@ tests = [
     'public/lab7-4',
     'public/lab7-5',
     'public/lab7-6',
+    'private/lab7-7',
+    'private/lab7-8',
+    'private/lab7-9',
+    'private/lab7-10',
 ]
 
 foreach test : tests

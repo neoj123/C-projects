@@ -385,7 +385,7 @@ static int minimax(char board[][26], int n, char turn, int depth, int alpha, int
 
 int makeMove(const char board[][26], int n, char turn, int *row, int *col){
     double startTime = getCurrentTime();
-    double timeLimit = 0.90;  // maximum time
+    double timeLimit = 0.99;  // maximum time
     int bestScoreOverall = -1000000;
     int bestRowOverall = -1, bestColOverall = -1;
     int depth = 1;

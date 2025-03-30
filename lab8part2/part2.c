@@ -248,7 +248,9 @@ static bool gameOver(char board[][26], int n) {
 }
 
 void copyBoard(const char board[][26], char copyOfBoard[][26], int n) {
-    memcpy(copyOfBoard, board, n * n * sizeof(char));
+    for (int i = 0; i < n; i++){
+        memcpy(copyOfBoard[i], board[i], n * sizeof(char));
+   }
 }
 
 double getCurrentTime() {

@@ -394,7 +394,7 @@ int makeMove(const char board[][26], int n, char turn, int *row, int *col){
     char boardCopy[26][26];
     copyBoard(board, boardCopy, n);
     // increases depth of search to 4 until timeLimit
-    int maxDepth = 9;
+    int maxDepth = 8;
     while (getCurrentTime() - startTime < timeLimit && depth <= maxDepth) {
         int currentBestScore = -1000000;
         int currentBestRow = -1, currentBestCol = -1;

@@ -249,16 +249,15 @@ int makeMove(const char board[][26], int n, char turn, int *row, int *col){
                 }
             }
         }
-
+    }
+    
     if (!bestMoveFound) {
         *row = -1;
         *col = -1;
         return 0;
     }
     return bestScore;
-    }
 }
-
 /*
 int main(void) {
     int dimensions = 0;

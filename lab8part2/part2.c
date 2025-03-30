@@ -231,13 +231,10 @@ bool boardIsFull(char board[][COLS], int n) {
     return true;
 }
 
-int makeMove(const char board[][26], int n, char turn, int *row, int *col){
-    
-    
+int makeMove(const char board[][26], int n, char turn, int *row, int *col){ }
 
-}
 
-int main(void) {
+/*int main(void) {
     int dimensions = 0;
     char board[ROWS][COLS];
     char moveInput[3];
@@ -336,3 +333,4 @@ int main(void) {
     
     return 0;
 }
+*/

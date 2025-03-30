@@ -231,10 +231,36 @@ bool boardIsFull(char board[][COLS], int n) {
     return true;
 }
 
-int makeMove(const char board[][26], int n, char turn, int *row, int *col){ }
+int makeMove(const char board[][26], int n, char turn, int *row, int *col){
+    // set to -1 for error checking
+    int bestScore = -1;
+    bool bestMoveFound = false;
+    // using for loop in this manner means lowest row takes priority then lowest col
+    for (int i = 0; i < n; i++){
+        for (int j = 0; j < n; j++){
+            if (board[i][j] == EMPTY && isMoveLegal(board, n, i, j, turn)) {
+                int score = totalPiecesFlips(board, n, i, j, turn);
+                if (score > bestScore || (!bestMoveFound)) {
+                    bestScore = score;
+                    // using pointers to change value of row and col move in main
+                    *row = i;
+                    *col = j;
+                    bestMoveFound = true;
+                }
+            }
+        }
 
+    if (!bestMoveFound) {
+        *row = -1;
+        *col = -1;
+        return 0;
+    }
+    return bestScore;
+    }
+}
 
-/*int main(void) {
+/*
+int main(void) {
     int dimensions = 0;
     char board[ROWS][COLS];
     char moveInput[3];

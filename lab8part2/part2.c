@@ -1,12 +1,15 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include "lab8part2.h"
+#include <sys/time.h>
+#include <sys/resource.h>
 
 #define ROWS 26
 #define COLS 26
 #define EMPTY 'U'
 #define BLACK 'B'
 #define WHITE 'W'
+#define TIMEOUT -10000000
 
 void boardDimensions(int* dimensions) {
 
@@ -231,32 +234,216 @@ bool boardIsFull(char board[][COLS], int n) {
     return true;
 }
 
-int makeMove(const char board[][26], int n, char turn, int *row, int *col){
-    // set to -1 for error checking
-    int bestScore = -1;
-    bool bestMoveFound = false;
-    // using for loop in this manner means lowest row takes priority then lowest col
+static bool gameOver(char board[][26], int n) {
     for (int i = 0; i < n; i++){
         for (int j = 0; j < n; j++){
-            if (board[i][j] == EMPTY && isMoveLegal(board, n, i, j, turn)) {
-                int score = totalPiecesFlips(board, n, i, j, turn);
-                if (score > bestScore || (!bestMoveFound)) {
-                    bestScore = score;
-                    // using pointers to change value of row and col move in main
-                    *row = i;
-                    *col = j;
-                    bestMoveFound = true;
-                }
+            if (board[i][j] == EMPTY) {
+                if (isMoveLegal(board, n, i, j, BLACK) || isMoveLegal(board, n, i, j, WHITE))
+                    return false;
             }
         }
     }
-    
-    if (!bestMoveFound) {
+    return true;
+}
+
+void copyBoard(const char board[][26], char copyOfBoard[][26], int n) {
+    for (int i = 0; i < n; i++){
+        for (int j = 0; j < n; j++){
+            copyOfBoard[i][j] = board[i][j];
+        }
+    }
+}
+
+double getCurrentTime() {
+    // gets current CPU user time
+    struct rusage usage;
+    struct timeval t;
+    getrusage(RUSAGE_SELF, &usage);
+    t = usage.ru_utime;
+    return t.tv_sec + t.tv_usec / 1000000.0;
+}
+
+static int evaluateBoard(const char board[][26], int n, char maxPlayer) {
+    // evaluates board from the perspective of the "maxPlayer"
+    int counterMax = 0;
+    int counterOpp = 0;
+    char opponent = '\0';
+    if (maxPlayer == WHITE){
+        opponent = BLACK;
+    } else {
+        opponent = WHITE;
+    }
+    for (int i = 0; i < n; i++){
+        for (int j = 0; j < n; j++){
+            if (board[i][j] == maxPlayer)
+                counterMax++;
+            else if (board[i][j] == opponent)
+                counterOpp++;
+        }
+    }
+    return counterMax - counterOpp;
+}
+
+static void applyMove(char board[][26], int n, int row, int col, char color) {
+    // flips the pieces, exact move code as before but put into a function
+    board[row][col] = color;
+    for (int i = -1; i <= 1; i++){
+        for (int j = -1; j <= 1; j++){
+            if (i == 0 && j == 0){
+                continue;
+            }
+            if (checkLegalInDirection(board, n, row, col, color, i, j)){
+                flipDirection(board, n, row, col, color, i, j);
+            }
+        }
+    }
+}
+
+static int minimax(char board[][26], int n, char turn, int depth, int alpha, int beta, char maxPlayer, double startTime, double timeLimit) {
+    double currentTime = getCurrentTime();
+    // if time runs out return timeout flag
+    if (currentTime - startTime >= timeLimit){
+        return TIMEOUT;
+    }
+    // if depth is 0 or the game is over, return board eval state
+    if (depth == 0 || gameOver(board, n)){
+        return evaluateBoard(board, n, maxPlayer);
+    }
+    // if current player has no moves, pass to opponent
+    if (!legalMoveLeft(board, n, turn)) {
+        char opponent = '\0';
+        if(turn == WHITE){
+            opponent = BLACK;
+        }else{
+            opponent = WHITE;
+        }
+        return minimax(board, n, opponent, depth, alpha, beta, maxPlayer, startTime, timeLimit);
+    }
+    char opponent = '\0';
+    if(turn == WHITE){
+        opponent = BLACK;
+    } else{
+        opponent = WHITE;
+    }
+
+    // maximizing, maxPlayer's turn
+    if (turn == maxPlayer) {
+        int maxEval = -1000000;
+        for (int i = 0; i < n; i++){
+            for (int j = 0; j < n; j++){
+                // for every legal move
+                if (board[i][j] == EMPTY && isMoveLegal(board, n, i, j, turn)) {
+                    char temp[26][26];
+                    copyBoard(board, temp, n);
+                    applyMove(temp, n, i, j, turn);
+                    int eval = minimax(temp, n, opponent, depth - 1, alpha, beta, maxPlayer, startTime, timeLimit);
+                    // if time runs out, return timeout flag
+                    if (eval == TIMEOUT){
+                        return TIMEOUT;
+                    }
+                    if (eval > maxEval){
+                        maxEval = eval;
+                    }
+                    if (maxEval > alpha){
+                        alpha = maxEval;
+                    }
+                    if (beta <= alpha){
+                        return maxEval;
+                    }
+                }
+            }
+        }
+        return maxEval;
+    // maximizing, not maxPlayer's turn
+    } else {
+        int minEval = 1000000;
+        for (int i = 0; i < n; i++){
+            for (int j = 0; j < n; j++){
+                if (board[i][j] == EMPTY && isMoveLegal(board, n, i, j, turn)) {
+                    char temp[26][26];
+                    copyBoard(board, temp, n);
+                    applyMove(temp, n, i, j, turn);
+                    int eval = minimax(temp, n, opponent, depth - 1, alpha, beta, maxPlayer, startTime, timeLimit);
+                    if (eval == TIMEOUT){
+                        return TIMEOUT;
+                    }
+                    if (eval < minEval){
+                        minEval = eval;
+                    }
+                    if (minEval < beta){
+                        beta = minEval;
+                    }
+                    if (beta <= alpha){
+                        return minEval;
+                    }
+                }
+            }
+        }
+        return minEval;
+    }
+}
+
+int makeMove(const char board[][26], int n, char turn, int *row, int *col){
+    double startTime = getCurrentTime();
+    double timeLimit = 0.90;  // maximum time
+    int bestScoreOverall = -1000000;
+    int bestRowOverall = -1, bestColOverall = -1;
+    int depth = 1;
+    // uses copy for iteration
+    char boardCopy[26][26];
+    copyBoard(board, boardCopy, n);
+    // increases depth of search until timeLimit
+    while (getCurrentTime() - startTime < timeLimit) {
+        int currentBestScore = -1000000;
+        int currentBestRow = -1, currentBestCol = -1;
+        // every legal move at depth
+        for (int i = 0; i < n; i++){
+            for (int j = 0; j < n; j++){
+                if (boardCopy[i][j] == EMPTY && isMoveLegal(boardCopy, n, i, j, turn)) {
+                    char temp[26][26];
+                    copyBoard(boardCopy, temp, n);
+                    applyMove(temp, n, i, j, turn);
+                    // uses minimax with depth-1
+                    char opponent = '\0';
+                    if (turn == WHITE){
+                        opponent = BLACK;
+                    }
+                    else{
+                        opponent = WHITE;
+                    }
+
+                    int score = minimax(temp, n, opponent, depth - 1, -1000000, 1000000, turn, startTime, timeLimit);
+                    if (score == TIMEOUT) {
+                        break;
+                    }
+                    if (score > currentBestScore) {
+                        currentBestScore = score;
+                        currentBestRow = i;
+                        currentBestCol = j;
+                    }
+                }
+            }
+        }
+        // if move was found at this depth, it is new best move
+        if (currentBestRow != -1) {
+            bestScoreOverall = currentBestScore;
+            bestRowOverall = currentBestRow;
+            bestColOverall = currentBestCol;
+        }
+
+        // increasing depth for next search
+        depth++;
+    }
+
+    if (bestRowOverall == -1) {
         *row = -1;
         *col = -1;
         return 0;
     }
-    return bestScore;
+
+    *row = bestRowOverall;
+    *col = bestColOverall;
+    return bestScoreOverall;
 }
 /*
 int main(void) {

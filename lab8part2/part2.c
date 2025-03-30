@@ -3,6 +3,7 @@
 #include "lab8part2.h"
 #include <sys/time.h>
 #include <sys/resource.h>
+#include <string.h>
 
 #define ROWS 26
 #define COLS 26
@@ -247,11 +248,7 @@ static bool gameOver(char board[][26], int n) {
 }
 
 void copyBoard(const char board[][26], char copyOfBoard[][26], int n) {
-    for (int i = 0; i < n; i++){
-        for (int j = 0; j < n; j++){
-            copyOfBoard[i][j] = board[i][j];
-        }
-    }
+    memcpy(copyOfBoard, board, n * n * sizeof(char));
 }
 
 double getCurrentTime() {

@@ -274,13 +274,15 @@ static int evaluateBoard(const char board[][26], int n, char maxPlayer) {
     }
     for (int i = 0; i < n; i++){
         for (int j = 0; j < n; j++){
-            if (board[i][j] == maxPlayer)
+            if (board[i][j] == maxPlayer){
                 counterMax++;
-            else if (board[i][j] == opponent)
+            }
+            else if (board[i][j] == opponent){
                 counterOpp++;
+            }
         }
     }
-    return counterMax - counterOpp;
+    return (counterMax - counterOpp);
 }
 
 static void applyMove(char board[][26], int n, int row, int col, char color) {
@@ -393,7 +395,7 @@ int makeMove(const char board[][26], int n, char turn, int *row, int *col){
     char boardCopy[26][26];
     copyBoard(board, boardCopy, n);
     // increases depth of search to 4 until timeLimit
-    int maxDepth = 7;
+    int maxDepth = 8;
     while (getCurrentTime() - startTime < timeLimit && depth <= maxDepth) {
         int currentBestScore = -1000000;
         int currentBestRow = -1, currentBestCol = -1;

@@ -414,7 +414,7 @@ int makeMove(const char board[][26], int n, char turn, int *row, int *col){
 
                     int score = minimax(temp, n, opponent, depth - 1, -1000000, 1000000, turn, startTime, timeLimit);
                     if (score == TIMEOUT) {
-                        break;
+                        goto TIMEOUT_CASE;
                     }
                     if (score > currentBestScore) {
                         currentBestScore = score;
@@ -434,7 +434,8 @@ int makeMove(const char board[][26], int n, char turn, int *row, int *col){
         // increasing depth for next search
         depth++;
     }
-
+    
+TIMEOUT_CASE:
     if (bestRowOverall == -1) {
         *row = -1;
         *col = -1;
@@ -445,104 +446,3 @@ int makeMove(const char board[][26], int n, char turn, int *row, int *col){
     *col = bestColOverall;
     return bestScoreOverall;
 }
-/*
-int main(void) {
-    int dimensions = 0;
-    char board[ROWS][COLS];
-    char moveInput[3];
-    char compColor = '\0';
-    char humColor = '\0';
-
-    boardDimensions(&dimensions);
-    initializeBoard(board, dimensions);
-
-    printf("Computer plays (B/W) : ");
-    scanf(" %c", &compColor);
-
-    setOtherPlayerColor(compColor, &humColor);
-    char currColor = BLACK;
-    printBoard(board, dimensions);
-
-    while (1) {
-        // checks board for legal moves
-        
-        if (legalMoveLeft(board, dimensions, currColor)) {
-            if (currColor == compColor) {
-                // set to -1 for error checking
-                int compRow = -1, compCol = -1;
-                // checks for move with most flips
-                bestComputerMove(board, dimensions, compColor, &compRow, &compCol);
-                // sets best piece to colour
-                board[compRow][compCol] = compColor;
-                for (int i = -1; i <= 1; i++) {
-                    for (int j = -1; j <= 1; j++) {
-                        if (i == 0 && j == 0){
-                            continue;
-                        }
-                        // checks for legal flip if possible
-                        if (checkLegalInDirection(board, dimensions, compRow, compCol, compColor, i, j)){
-                            flipDirection(board, dimensions, compRow, compCol, compColor, i, j);
-                        }
-                    }
-                }
-                printf("Computer places %c at %c%c.\n", compColor, compRow + 'a', compCol + 'a');
-                printBoard(board, dimensions);
-            } else {
-                // human turn
-                printf("Enter move for colour %c (RowCol): ", currColor);
-                scanf("%2s", moveInput);
-
-                int humRow = moveInput[0] - 'a';
-                int humCol = moveInput[1] - 'a';
-                // if human makes invalid move, computer wins immediately
-                if (!positionInBounds(dimensions, humRow, humCol) || board[humRow][humCol] != EMPTY || !isMoveLegal(board, dimensions, humRow, humCol, currColor)) {
-                    printf("Invalid move.\n");
-                    printf("%c player wins.\n", compColor);
-                    return 0;
-                }
-
-                // human move
-                board[humRow][humCol] = humColor;
-                for (int i = -1; i <= 1; i++) {
-                    for (int j = -1; j <= 1; j++) {
-                        if (i == 0 && j == 0){
-                            continue;
-                        }
-                        // checks for legal flip if possible
-                        if (checkLegalInDirection(board, dimensions, humRow, humCol, humColor, i, j)){
-                            flipDirection(board, dimensions, humRow, humCol, humColor, i, j);
-                        }
-                    }
-                }
-                printBoard(board, dimensions);
-            }
-
-        } else {
-            printf("%c player has no valid move.\n", currColor);
-        }
-        
-        
-        // checks if board is full or if neither players have a move left, if true then breaks out of game loop
-        if (boardIsFull(board, dimensions) || (!legalMoveLeft(board, dimensions, BLACK) && !legalMoveLeft(board, dimensions, WHITE))) {
-            break;
-        }
-        
-        // switch colors
-        setOtherPlayerColor(currColor, &currColor);
-    }
-    
-    // count pieces and announce result
-    int numBlackPieces = 0;
-    int numWhitePieces = 0;
-    countPieces(board, dimensions, &numBlackPieces, &numWhitePieces);
-    if (numBlackPieces > numWhitePieces) {
-        printf("B player wins.\n");
-    } else if (numWhitePieces > numBlackPieces) {
-        printf("W player wins.\n");
-    } else {
-        printf("Draw!\n");
-    }
-    
-    return 0;
-}
-*/

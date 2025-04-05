@@ -12,7 +12,14 @@ def eprint(*args, **kwargs):
     print(*args, file=sys.stderr, **kwargs)
 
 def splitlines(s):
-    return s.splitlines(keepends=True)
+    lines = []
+    for line in s.splitlines(keepends=True):
+        add_newline = line.endswith("\n")
+        line = line.strip()
+        if add_newline:
+            line += "\n"
+        lines.append(line)
+    return lines
 
 def check_null_byte(lines):
     found = False
